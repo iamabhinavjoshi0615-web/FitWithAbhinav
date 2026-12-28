@@ -5,15 +5,38 @@ export interface Plan {
   price: string;
   billing: string;
   summary: string;
+  badge?: string;
   recommended?: boolean;
   features: string[];
   ctaLabel: string;
   whatsappMessage: string;
 }
 
+export interface ServiceGroup {
+  id: "plans" | "posing" | "monthly";
+  title: string;
+  subtitle: string;
+  items: ServiceItem[];
+}
+
+export interface ServiceItem {
+  id: string;
+  name: string;
+  price: string;
+  duration: string;
+  description: string;
+  badge?: string;
+  highlight?: boolean;
+  ctaLabel: string;
+  whatsappMessage: string;
+}
+
 export interface ComparisonRow {
   feature: string;
-  thirtyDay: string;
+  singlePlan: string;
+  dietWorkout: string;
+  posing: string;
+  complete: string;
   monthly: string;
 }
 
@@ -43,6 +66,7 @@ export interface Transformation {
 export const SITE = {
   name: "FitWithAbhinav",
   coachName: "Abhinav Joshi",
+  role: "Fitness and posing coach",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://fitwithabhinav.vercel.app",
   phoneDisplay: "+91 7415917942",
   whatsappBaseUrl: "https://wa.me/917415917942",
@@ -91,30 +115,168 @@ export const GOALS = [
   },
 ] as const;
 
+export const SERVICE_GROUPS: ServiceGroup[] = [
+  {
+    id: "plans",
+    title: "Plans",
+    subtitle: "30-day customised plans written around your goal and routine.",
+    items: [
+      {
+        id: "diet-plan",
+        name: "Diet Plan",
+        price: "₹599",
+        duration: "30 days",
+        description: "Diet by goal and veg/non-veg/egg preference.",
+        ctaLabel: "Choose Diet Plan",
+        whatsappMessage:
+          "Hi Abhinav, I want the Diet Plan (₹599 for 30 days). Please send the next steps.",
+      },
+      {
+        id: "workout-plan",
+        name: "Workout Plan",
+        price: "₹599",
+        duration: "30 days",
+        description: "Gym or home workout plan by goal and level.",
+        ctaLabel: "Choose Workout Plan",
+        whatsappMessage:
+          "Hi Abhinav, I want the Workout Plan (₹599 for 30 days). Please send the next steps.",
+      },
+      {
+        id: "diet-workout",
+        name: "Diet + Workout",
+        price: "₹999",
+        duration: "30 days",
+        description:
+          "Combined customised diet and gym or home workout plan to follow for 30 days.",
+        ctaLabel: "Choose Diet + Workout",
+        whatsappMessage:
+          "Hi Abhinav, I want the Diet + Workout plan (₹999 for 30 days). Please send the next steps.",
+      },
+      {
+        id: "diet-workout-posing",
+        name: "Diet + Workout + Posing",
+        price: "₹2,199",
+        duration: "30 days",
+        badge: "Complete package",
+        highlight: true,
+        description:
+          "30-day diet and workout plans plus 4 live 45-minute video posing sessions with feedback on each pose and transitions.",
+        ctaLabel: "Get complete package",
+        whatsappMessage:
+          "Hi Abhinav, I want the Diet + Workout + Posing complete package (₹2,199 for 30 days). Please send the next steps.",
+      },
+    ],
+  },
+  {
+    id: "posing",
+    title: "Posing",
+    subtitle: "Live video feedback on each pose and your transitions.",
+    items: [
+      {
+        id: "posing-coaching",
+        name: "Posing Coaching",
+        price: "₹1,499",
+        duration: "30 days",
+        description:
+          "4 live 45-minute video sessions with feedback on each pose and transitions.",
+        ctaLabel: "Book Posing Coaching",
+        whatsappMessage:
+          "Hi Abhinav, I want Posing Coaching (₹1,499 for 30 days — 4 live 45-minute video sessions). Please send the next steps.",
+      },
+      {
+        id: "single-posing-session",
+        name: "Single posing session",
+        price: "₹499",
+        duration: "1 session",
+        description:
+          "One live 45-minute video session with feedback on poses and transitions.",
+        ctaLabel: "Book single session",
+        whatsappMessage:
+          "Hi Abhinav, I want to book a Single posing session (₹499). Please share available slots.",
+      },
+    ],
+  },
+  {
+    id: "monthly",
+    title: "Monthly guidance",
+    subtitle: "Ongoing support and accountability for 30 days.",
+    items: [
+      {
+        id: "monthly-guidance",
+        name: "Monthly Personal Guidance",
+        price: "₹1,799",
+        duration: "30 days",
+        highlight: true,
+        description:
+          "Customised diet and workout, weekly check-ins, regular adjustments, and daily WhatsApp support. Posing not included.",
+        ctaLabel: "Start monthly guidance",
+        whatsappMessage:
+          "Hi Abhinav, I want to start Monthly Personal Guidance (₹1,799 for 30 days). Please send the next steps.",
+      },
+    ],
+  },
+];
+
+export const HOME_PLAN_PREVIEW = [
+  {
+    name: "Diet Plan",
+    price: "₹599",
+    note: "30 days · Veg / non-veg / egg",
+  },
+  {
+    name: "Workout Plan",
+    price: "₹599",
+    note: "30 days · Gym or home",
+  },
+  {
+    name: "Diet + Workout",
+    price: "₹999",
+    note: "30 days · Combined plan",
+  },
+  {
+    name: "Posing Coaching",
+    price: "₹1,499",
+    note: "30 days · 4 live 45-min sessions",
+  },
+  {
+    name: "Diet + Workout + Posing",
+    price: "₹2,199",
+    note: "30 days · Complete package",
+    badge: "Complete package",
+  },
+  {
+    name: "Monthly Personal Guidance",
+    price: "₹1,799",
+    note: "30 days · Check-ins & WhatsApp (no posing)",
+  },
+] as const;
+
 export const PLANS: Plan[] = [
   {
     id: "30-day-plan",
     code: "PLAN 01",
-    name: "30-Day Customized Plan",
+    name: "Diet + Workout",
     price: "₹999",
-    billing: "one-time",
-    summary: "For disciplined people who want a clear roadmap and prefer to follow it on their own.",
+    billing: "30 days",
+    summary:
+      "For disciplined people who want a clear roadmap and prefer to follow it on their own.",
     features: [
       "Workout plan by goal, level and home/gym access",
       "Diet plan by goal and veg/non-veg/egg preference",
       "Follow it on your own for 30 days",
     ],
-    ctaLabel: "Get the 30-day plan",
+    ctaLabel: "Choose Diet + Workout",
     whatsappMessage:
-      "Hi Abhinav, I want the 30-Day Customized Plan (₹999). Please send the next steps.",
+      "Hi Abhinav, I want the Diet + Workout plan (₹999 for 30 days). Please send the next steps.",
   },
   {
     id: "monthly-guidance",
     code: "PLAN 02",
     name: "Monthly Personal Guidance",
     price: "₹1,799",
-    billing: "/month",
-    summary: "For people who want ongoing feedback, plan updates, and direct accountability.",
+    billing: "30 days",
+    summary:
+      "For people who want ongoing feedback, plan updates, and direct accountability. Posing not included.",
     recommended: true,
     features: [
       "Customised diet and workout",
@@ -124,40 +286,74 @@ export const PLANS: Plan[] = [
     ],
     ctaLabel: "Start monthly guidance",
     whatsappMessage:
-      "Hi Abhinav, I want to start Monthly Personal Guidance (₹1,799/month). Please send the next steps.",
+      "Hi Abhinav, I want to start Monthly Personal Guidance (₹1,799 for 30 days). Please send the next steps.",
   },
 ];
 
 export const COMPARISON_ROWS: ComparisonRow[] = [
   {
-    feature: "Customised workout plan (home or gym)",
-    thirtyDay: "Included",
+    feature: "Diet plan (veg / non-veg / egg)",
+    singlePlan: "Diet Plan",
+    dietWorkout: "Included",
+    posing: "—",
+    complete: "Included",
     monthly: "Included",
   },
   {
-    feature: "Indian diet plan (veg / non-veg / egg)",
-    thirtyDay: "Included",
+    feature: "Workout plan (gym or home)",
+    singlePlan: "Workout Plan",
+    dietWorkout: "Included",
+    posing: "—",
+    complete: "Included",
     monthly: "Included",
+  },
+  {
+    feature: "Live 45-min posing video sessions",
+    singlePlan: "—",
+    dietWorkout: "—",
+    posing: "4 sessions",
+    complete: "4 sessions",
+    monthly: "Not included",
+  },
+  {
+    feature: "Feedback on poses & transitions",
+    singlePlan: "—",
+    dietWorkout: "—",
+    posing: "Included",
+    complete: "Included",
+    monthly: "Not included",
   },
   {
     feature: "Weekly check-ins",
-    thirtyDay: "—",
+    singlePlan: "—",
+    dietWorkout: "—",
+    posing: "—",
+    complete: "—",
     monthly: "Included",
   },
   {
     feature: "Regular plan adjustments",
-    thirtyDay: "—",
+    singlePlan: "—",
+    dietWorkout: "—",
+    posing: "—",
+    complete: "—",
     monthly: "Included",
   },
   {
     feature: "Daily WhatsApp support",
-    thirtyDay: "—",
+    singlePlan: "—",
+    dietWorkout: "—",
+    posing: "—",
+    complete: "—",
     monthly: "Included",
   },
   {
-    feature: "Format",
-    thirtyDay: "Self-guided",
-    monthly: "Ongoing coaching",
+    feature: "Duration",
+    singlePlan: "30 days",
+    dietWorkout: "30 days",
+    posing: "30 days",
+    complete: "30 days",
+    monthly: "30 days",
   },
 ];
 
@@ -165,7 +361,17 @@ export const FAQS: FaqItem[] = [
   {
     question: "What happens when I click a plan button?",
     answer:
-      "WhatsApp opens with a pre-filled message naming the plan you picked. Abhinav replies with questions about your goal, routine, body details, food preference, and health history.",
+      "WhatsApp opens with a pre-filled message naming the plan or posing option you picked. Abhinav replies with questions about your goal, routine, food preference, equipment, and any health history.",
+  },
+  {
+    question: "How does posing coaching work?",
+    answer:
+      "Posing Coaching (₹1,499 for 30 days) includes 4 live 45-minute video sessions with direct feedback on each pose and your transitions. You can also book a Single posing session for ₹499 or choose the Diet + Workout + Posing complete package for ₹2,199.",
+  },
+  {
+    question: "Is posing included in Monthly Personal Guidance?",
+    answer:
+      "No. Monthly Personal Guidance (₹1,799 for 30 days) includes diet, workout, weekly check-ins, regular adjustments, and daily WhatsApp support. Posing coaching can be booked separately.",
   },
   {
     question: "Do I need a gym membership?",
@@ -189,7 +395,7 @@ export const WORK_STEPS: WorkStep[] = [
     number: "01",
     title: "Choose a plan",
     description:
-      "Pick the 30-Day Customized Plan (₹999) or Monthly Personal Guidance (₹1,799/month) and message Abhinav on WhatsApp.",
+      "Pick a 30-day diet, workout, or posing option, the complete package (₹2,199), or Monthly Personal Guidance (₹1,799) and message Abhinav on WhatsApp.",
   },
   {
     number: "02",

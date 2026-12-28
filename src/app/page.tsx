@@ -2,12 +2,18 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { HomeDumbbellLayer } from "@/components/HomeDumbbellLayer";
-import { GOALS, PLANS, SITE, WORK_STEPS, getWhatsAppUrl } from "@/data/site";
+import {
+  GOALS,
+  HOME_PLAN_PREVIEW,
+  SITE,
+  WORK_STEPS,
+  getWhatsAppUrl,
+} from "@/data/site";
 
 export const metadata: Metadata = {
   title: "FitWithAbhinav — Train With a Plan Made For You",
   description:
-    "Online fitness coaching by Abhinav Joshi in India. Customised workout and Indian diet plans for fat loss, muscle gain, or general fitness.",
+    "Online coaching by Abhinav Joshi, fitness and posing coach in India. Customised workout plans, Indian diet plans, and live posing coaching.",
 };
 
 export default function HomePage() {
@@ -28,8 +34,9 @@ export default function HomePage() {
               Train with a plan made for you.
             </h1>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-[#4F4A43] sm:text-base">
-              Online coaching by {SITE.coachName}. Straightforward training and
-              practical Indian diets built around your life.
+              Fitness and posing coach — online coaching by {SITE.coachName}.
+              Straightforward training, practical Indian diets, and posing
+              guidance built around your life.
             </p>
 
             {/* Desktop CTAs directly beneath the headline (clear of the athlete) */}
@@ -38,7 +45,7 @@ export default function HomePage() {
                 href="/services"
                 className="inline-block bg-rust px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-bone transition-colors hover:bg-rust-dark sm:text-sm"
               >
-                See plans from ₹999
+                See plans from ₹599
               </Link>
               <a
                 href={getWhatsAppUrl(
@@ -73,7 +80,7 @@ export default function HomePage() {
             href="/services"
             className="inline-block w-full bg-rust px-7 py-4 text-center text-xs font-semibold uppercase tracking-[0.16em] text-bone transition-colors hover:bg-rust-dark"
           >
-            See plans from ₹999
+            See plans from ₹599
           </Link>
           <a
             href={getWhatsAppUrl(
@@ -188,7 +195,94 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. PLANS SUMMARY */}
+      {/* 4. POSING COACHING */}
+      <section
+        id="posing"
+        className="relative z-10 border-b border-[#CFC8BC] bg-[#EDE8DF]/85 py-20 text-charcoal sm:py-28"
+      >
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rust">
+                Posing Coaching
+              </p>
+              <h2 className="font-poster mt-3 text-4xl leading-[0.98] text-charcoal sm:text-5xl">
+                Live posing feedback on video.
+              </h2>
+              <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#4F4A43] sm:text-base">
+                Work directly on each pose and your transitions over live
+                45-minute video sessions. Book posing on its own, try a single
+                session, or pair it with a 30-day diet and workout plan.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-6">
+                <a
+                  href={getWhatsAppUrl(
+                    "Hi Abhinav, I want to ask about Posing Coaching."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block bg-rust px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-bone transition-colors hover:bg-rust-dark"
+                >
+                  Book posing on WhatsApp
+                </a>
+                <Link
+                  href="/services#posing"
+                  className="border-b border-charcoal pb-1 text-sm font-medium text-charcoal transition-colors hover:border-rust hover:text-rust"
+                >
+                  See posing details
+                </Link>
+              </div>
+            </div>
+
+            <div className="divide-y divide-[#CFC8BC] border-y border-[#CFC8BC] lg:col-span-6">
+              <div className="flex items-baseline justify-between gap-4 py-5">
+                <div>
+                  <h3 className="font-poster text-2xl text-charcoal">
+                    Single posing session
+                  </h3>
+                  <p className="mt-0.5 text-xs text-[#4F4A43]">
+                    One live 45-minute video session
+                  </p>
+                </div>
+                <span className="font-poster text-3xl text-charcoal">₹499</span>
+              </div>
+              <div className="flex items-baseline justify-between gap-4 py-5">
+                <div>
+                  <h3 className="font-poster text-2xl text-charcoal">
+                    Posing Coaching
+                  </h3>
+                  <p className="mt-0.5 text-xs text-[#4F4A43]">
+                    4 live 45-minute sessions · 30 days
+                  </p>
+                </div>
+                <span className="font-poster text-3xl text-charcoal">
+                  ₹1,499
+                </span>
+              </div>
+              <div className="flex items-baseline justify-between gap-4 py-5">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <h3 className="font-poster text-2xl text-charcoal">
+                      Diet + Workout + Posing
+                    </h3>
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-rust">
+                      Complete package
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-xs text-[#4F4A43]">
+                    Full 30-day plan plus 4 live posing sessions
+                  </p>
+                </div>
+                <span className="font-poster text-3xl text-charcoal">
+                  ₹2,199
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. PLANS SUMMARY */}
       <section
         id="plans"
         className="relative z-10 border-b border-[#CFC8BC] bg-[#EDE8DF]/85 py-24 text-charcoal sm:py-32"
@@ -199,75 +293,47 @@ export default function HomePage() {
               Coaching Plans
             </p>
             <h2 className="font-poster mt-3 text-4xl leading-[0.98] text-charcoal sm:text-6xl">
-              Two plans. Clear prices.
+              Plans from ₹599.
             </h2>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#4F4A43] sm:text-base">
+              All plans are for 30 days. Choose just diet, just workout, combine
+              them with posing, or pick monthly personal guidance.
+            </p>
 
-            <div className="mt-12 grid gap-6 md:grid-cols-2">
-              {PLANS.map((plan) => (
-                <article
-                  key={plan.id}
-                  className={`flex h-full flex-col border p-7 sm:p-9 ${
-                    plan.recommended ? "border-rust" : "border-[#CFC8BC]"
-                  }`}
+            <div className="mt-10 divide-y divide-[#CFC8BC] border-y border-[#CFC8BC]">
+              {HOME_PLAN_PREVIEW.map((plan) => (
+                <div
+                  key={plan.name}
+                  className="flex flex-col justify-between gap-2 py-5 sm:flex-row sm:items-baseline sm:gap-6"
                 >
-                  <div className="flex items-center justify-between gap-4 border-b border-[#CFC8BC] pb-4">
-                    <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4F4A43]">
-                      {plan.code}
-                    </span>
-                    {plan.recommended && (
-                      <span className="text-xs font-semibold uppercase tracking-[0.16em] text-rust">
-                        Recommended
-                      </span>
-                    )}
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <h3 className="font-poster text-2xl text-charcoal sm:text-3xl">
+                        {plan.name}
+                      </h3>
+                      {"badge" in plan && plan.badge && (
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-rust">
+                          {plan.badge}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1 text-xs uppercase tracking-[0.12em] text-[#4F4A43]">
+                      {plan.note}
+                    </p>
                   </div>
-
-                  <h3 className="font-poster mt-6 text-3xl leading-tight text-charcoal">
-                    {plan.name}
-                  </h3>
-                  <div className="mt-4 flex items-baseline gap-2">
-                    <span className="font-poster text-5xl text-charcoal">
-                      {plan.price}
-                    </span>
-                    <span className="text-xs uppercase tracking-[0.12em] text-[#4F4A43]">
-                      {plan.billing}
-                    </span>
-                  </div>
-
-                  <p className="mt-4 text-sm leading-relaxed text-[#4F4A43]">
-                    {plan.summary}
-                  </p>
-
-                  <ul className="mt-6 flex-1 space-y-2.5 border-t border-[#CFC8BC] pt-5 text-sm text-charcoal">
-                    {plan.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2.5">
-                        <span className="mt-2 h-1 w-3 shrink-0 bg-rust" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <a
-                    href={getWhatsAppUrl(plan.whatsappMessage)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`mt-8 block px-6 py-4 text-center text-xs font-semibold uppercase tracking-[0.16em] transition-colors ${
-                      plan.recommended
-                        ? "bg-rust text-bone hover:bg-rust-dark"
-                        : "border border-charcoal text-charcoal hover:border-rust hover:bg-rust hover:text-bone"
-                    }`}
-                  >
-                    {plan.ctaLabel}
-                  </a>
-                </article>
+                  <span className="font-poster text-3xl text-charcoal sm:text-4xl">
+                    {plan.price}
+                  </span>
+                </div>
               ))}
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm">
               <Link
                 href="/services"
-                className="border-b border-charcoal pb-1 text-charcoal transition-colors hover:border-rust hover:text-rust"
+                className="inline-block bg-rust px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-bone transition-colors hover:bg-rust-dark"
               >
-                Compare plans and read FAQ
+                See full pricing & comparison
               </Link>
               <Link
                 href="/transformations"

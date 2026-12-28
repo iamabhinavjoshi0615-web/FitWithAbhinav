@@ -5,7 +5,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "About Abhinav Joshi",
   description:
-    "About Abhinav Joshi, online fitness coach at FitWithAbhinav. Story, approach, and clearly marked placeholders for certifications and experience.",
+    "About Abhinav Joshi, fitness and posing coach at FitWithAbhinav.",
 };
 
 export default function AboutPage() {
@@ -30,7 +30,7 @@ export default function AboutPage() {
 
         <div className="lg:col-span-7">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rust">
-            About the Coach
+            Fitness and posing coach
           </p>
           <h1 className="font-poster mt-3 text-5xl leading-[0.95] text-bone sm:text-7xl">
             Abhinav Joshi
@@ -73,7 +73,7 @@ export default function AboutPage() {
               href="/services"
               className="border-b border-bone pb-1 text-sm font-medium text-bone transition-colors hover:border-rust hover:text-rust"
             >
-              See plans from ₹999
+              See plans from ₹599
             </Link>
           </div>
         </div>
