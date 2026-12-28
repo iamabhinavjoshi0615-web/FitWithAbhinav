@@ -37,95 +37,55 @@ export function Navbar() {
     };
   }, [pathname]);
 
-  const isLight = pathname === "/" && overHero;
+  // Lock background scroll and allow Escape to close when mobile menu is open
+  useEffect(() => {
+    if (!open) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenPath(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  const isLight = pathname === "/" && overHero && !open;
 
   return (
-    <header
-      className={`sticky top-0 z-50 border-b transition-colors duration-200 ${
-        isLight
-          ? "border-[#E5E2DC] bg-[#FFFFFF] text-charcoal"
-          : "border-rule bg-charcoal text-bone"
-      }`}
-    >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <Link
-          href="/"
-          className={`font-poster text-xl tracking-[0.04em] transition-colors hover:text-rust sm:text-2xl ${
-            isLight ? "text-charcoal" : "text-bone"
-          }`}
-          aria-label={`${SITE.name} home`}
-        >
-          FitWithAbhinav
-        </Link>
-
-        {/* Desktop navigation */}
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
-          {NAV_LINKS.map((link) => {
-            const active =
-              link.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`border-b-2 py-1 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
-                  active
-                    ? isLight
-                      ? "border-rust text-charcoal"
-                      : "border-rust text-bone"
-                    : isLight
-                      ? "border-transparent text-[#57524B] hover:text-charcoal"
-                      : "border-transparent text-bone-muted hover:text-bone"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-          <a
-            href={getWhatsAppUrl(
-              "Hi Abhinav, I want to ask about online fitness coaching."
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`border px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors hover:border-rust hover:bg-rust hover:text-bone ${
-              isLight ? "border-charcoal text-charcoal" : "border-bone text-bone"
-            }`}
-          >
-            WhatsApp
-          </a>
-        </nav>
-
-        {/* Mobile menu trigger */}
-        <button
-          type="button"
-          onClick={() => setOpenPath(open ? null : pathname)}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          className={`border px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors hover:border-rust md:hidden ${
-            isLight ? "border-[#D4CFC7] text-charcoal" : "border-rule text-bone"
-          }`}
-        >
-          {open ? "Close" : "Menu"}
-        </button>
-      </div>
-
-      {/* Mobile drawer */}
-      {open && (
-        <div
-          id="mobile-menu"
-          className={`border-t px-5 py-6 md:hidden ${
-            isLight
+    <>
+      <header
+        className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
+          open
+            ? "border-transparent bg-charcoal text-bone"
+            : isLight
               ? "border-[#E5E2DC] bg-[#FFFFFF] text-charcoal"
-              : "border-rule bg-charcoal-deep text-bone"
-          }`}
-        >
-          <nav
-            className={`flex flex-col divide-y ${
-              isLight ? "divide-[#E5E2DC]" : "divide-rule"
+              : "border-rule bg-charcoal text-bone"
+        }`}
+      >
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
+          <Link
+            href="/"
+            onClick={() => setOpenPath(null)}
+            className={`font-poster text-xl tracking-[0.04em] transition-colors hover:text-rust sm:text-2xl ${
+              isLight ? "text-charcoal" : "text-bone"
             }`}
-            aria-label="Mobile"
+            aria-label={`${SITE.name} home`}
+          >
+            FitWithAbhinav
+          </Link>
+
+          {/* Desktop navigation */}
+          <nav
+            className="hidden items-center gap-8 md:flex"
+            aria-label="Primary"
           >
             {NAV_LINKS.map((link) => {
               const active =
@@ -136,19 +96,17 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  onClick={() => setOpenPath(null)}
-                  className={`flex items-center justify-between py-4 text-sm font-semibold uppercase tracking-[0.12em] transition-colors ${
+                  className={`border-b-2 py-1 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
                     active
-                      ? "text-rust"
+                      ? isLight
+                        ? "border-rust text-charcoal"
+                        : "border-rust text-bone"
                       : isLight
-                        ? "text-charcoal hover:text-rust"
-                        : "text-bone hover:text-rust"
+                        ? "border-transparent text-[#57524B] hover:text-charcoal"
+                        : "border-transparent text-bone-muted hover:text-bone"
                   }`}
                 >
-                  <span>{link.label}</span>
-                  {active && (
-                    <span className="text-[11px] tracking-[0.16em]">Active</span>
-                  )}
+                  {link.label}
                 </Link>
               );
             })}
@@ -158,14 +116,104 @@ export function Navbar() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => setOpenPath(null)}
-              className="mt-5 block bg-rust px-5 py-4 text-center text-xs font-semibold uppercase tracking-[0.16em] text-bone transition-colors hover:bg-rust-dark"
+              className={`border px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors hover:border-rust hover:bg-rust hover:text-bone ${
+                isLight ? "border-charcoal text-charcoal" : "border-bone text-bone"
+              }`}
             >
-              Message Abhinav on WhatsApp
+              WhatsApp
             </a>
           </nav>
+
+          {/* Minimalist two-bar mobile menu trigger that morphs into an X */}
+          <button
+            type="button"
+            onClick={() => setOpenPath(open ? null : pathname)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="relative flex h-10 w-10 items-center justify-center md:hidden"
+          >
+            <span className="relative h-3 w-6">
+              <span
+                className={`absolute left-0 top-0 block h-[1.5px] w-6 transition-transform duration-300 ease-out motion-reduce:transition-none ${
+                  isLight ? "bg-charcoal" : "bg-bone"
+                } ${open ? "translate-y-[5.25px] rotate-45" : ""}`}
+              />
+              <span
+                className={`absolute bottom-0 left-0 block h-[1.5px] w-6 transition-transform duration-300 ease-out motion-reduce:transition-none ${
+                  isLight ? "bg-charcoal" : "bg-bone"
+                } ${open ? "-translate-y-[5.25px] -rotate-45" : ""}`}
+              />
+            </span>
+          </button>
         </div>
-      )}
-    </header>
+      </header>
+
+      {/* Full-screen minimal mobile menu overlay */}
+      <div
+        id="mobile-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+        aria-hidden={!open}
+        className={`fixed inset-0 z-40 flex flex-col items-center bg-charcoal px-6 pt-32 pb-12 transition-[opacity,visibility] duration-300 ease-out motion-reduce:transition-none md:hidden ${
+          open
+            ? "visible opacity-100 pointer-events-auto"
+            : "invisible opacity-0 pointer-events-none"
+        }`}
+      >
+        <nav
+          className="flex flex-col items-center gap-6"
+          aria-label="Mobile"
+        >
+          {NAV_LINKS.map((link, index) => {
+            const active =
+              link.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpenPath(null)}
+                tabIndex={open ? 0 : -1}
+                style={{
+                  transitionDelay: open ? `${120 + index * 50}ms` : "0ms",
+                }}
+                className={`text-[2rem] leading-[1.2] font-normal tracking-[0.01em] transition-[opacity,transform,color] duration-300 ease-out motion-reduce:transition-none motion-reduce:transform-none ${
+                  open
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-2.5 opacity-0"
+                } ${
+                  active
+                    ? "text-rust"
+                    : "text-bone hover:text-rust"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+
+          <a
+            href={getWhatsAppUrl(
+              "Hi Abhinav, I want to ask about online fitness coaching."
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpenPath(null)}
+            tabIndex={open ? 0 : -1}
+            style={{
+              transitionDelay: open ? `${120 + NAV_LINKS.length * 50}ms` : "0ms",
+            }}
+            className={`mt-6 border-b border-rust/80 pb-1 text-base font-normal tracking-[0.04em] text-bone/85 transition-[opacity,transform,color] duration-300 ease-out hover:text-rust motion-reduce:transition-none motion-reduce:transform-none ${
+              open ? "translate-y-0 opacity-100" : "translate-y-2.5 opacity-0"
+            }`}
+          >
+            WhatsApp
+          </a>
+        </nav>
+      </div>
+    </>
   );
 }
