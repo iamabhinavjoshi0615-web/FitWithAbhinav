@@ -57,3 +57,32 @@ body::after {
   text-transform: uppercase;
   letter-spacing: 0.01em;
 }
+
+/* Custom 36px dumbbell mouse cursor across all pages */
+@layer base {
+  html,
+  body {
+    cursor: url("/images/cursor-dumbbell.svg") 6 6, auto;
+  }
+
+  a,
+  button,
+  [role="button"],
+  select,
+  summary,
+  label[for],
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: url("/images/cursor-dumbbell.svg") 6 6, pointer;
+  }
+
+  input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  [contenteditable="true"],
+  [contenteditable=""] {
+    cursor: text;
+  }
+}
