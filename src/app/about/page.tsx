@@ -16,16 +16,16 @@ export default function AboutPage() {
         <div className="lg:col-span-5">
           <div className="relative aspect-[4/5] w-full overflow-hidden border border-rule bg-charcoal-panel">
             <Image
-              src="/images/coach-placeholder.svg"
-              alt={`Photo placeholder for ${SITE.coachName}`}
+              src="/images/coach-clean.jpg"
+              alt="Abhinav Joshi, fitness coach at FitWithAbhinav"
               fill
               priority
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="object-cover object-top"
             />
           </div>
           <p className="mt-3 text-xs uppercase tracking-[0.12em] text-bone-muted">
-            Photo placeholder — replace public/images/coach-placeholder.svg
+            Abhinav Joshi
           </p>
         </div>
 

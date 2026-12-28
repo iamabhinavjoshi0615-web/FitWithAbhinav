@@ -70,11 +70,11 @@ export function Navbar() {
               : "border-rule bg-charcoal text-bone"
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
           <Link
             href="/"
             onClick={() => setOpenPath(null)}
-            className={`font-poster text-xl tracking-[0.04em] transition-colors hover:text-rust sm:text-2xl ${
+            className={`font-poster shrink-0 whitespace-nowrap text-xl tracking-[0.04em] transition-colors hover:text-rust sm:text-2xl ${
               isLight ? "text-charcoal" : "text-bone"
             }`}
             aria-label={`${SITE.name} home`}
@@ -84,7 +84,7 @@ export function Navbar() {
 
           {/* Desktop navigation */}
           <nav
-            className="hidden items-center gap-8 md:flex"
+            className="hidden items-center gap-5 lg:flex xl:gap-8"
             aria-label="Primary"
           >
             {NAV_LINKS.map((link) => {
@@ -96,7 +96,7 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`border-b-2 py-1 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
+                  className={`shrink-0 whitespace-nowrap border-b-2 py-1 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
                     active
                       ? isLight
                         ? "border-rust text-charcoal"
@@ -116,7 +116,7 @@ export function Navbar() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className={`border px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors hover:border-rust hover:bg-rust hover:text-bone ${
+              className={`shrink-0 whitespace-nowrap border px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors hover:border-rust hover:bg-rust hover:text-bone ${
                 isLight ? "border-charcoal text-charcoal" : "border-bone text-bone"
               }`}
             >
@@ -124,14 +124,14 @@ export function Navbar() {
             </a>
           </nav>
 
-          {/* Minimalist two-bar mobile menu trigger that morphs into an X */}
+          {/* Minimalist two-bar mobile/tablet menu trigger that morphs into an X */}
           <button
             type="button"
             onClick={() => setOpenPath(open ? null : pathname)}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="relative flex h-10 w-10 items-center justify-center md:hidden"
+            className="relative flex h-10 w-10 shrink-0 items-center justify-center lg:hidden"
           >
             <span className="relative h-3 w-6">
               <span
@@ -156,7 +156,7 @@ export function Navbar() {
         aria-modal="true"
         aria-label="Mobile navigation"
         aria-hidden={!open}
-        className={`fixed inset-0 z-40 flex flex-col items-center bg-charcoal px-6 pt-32 pb-12 transition-[opacity,visibility] duration-300 ease-out motion-reduce:transition-none md:hidden ${
+        className={`fixed inset-0 z-40 flex flex-col items-center bg-charcoal px-6 pt-32 pb-12 transition-[opacity,visibility] duration-300 ease-out motion-reduce:transition-none lg:hidden ${
           open
             ? "visible opacity-100 pointer-events-auto"
             : "invisible opacity-0 pointer-events-none"
