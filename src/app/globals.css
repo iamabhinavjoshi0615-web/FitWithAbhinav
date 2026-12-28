@@ -1,26 +1,59 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-charcoal: #161513;
+  --color-charcoal-deep: #100f0d;
+  --color-charcoal-panel: #1d1b18;
+  --color-bone: #ede8df;
+  --color-bone-muted: #b8b0a3;
+  --color-rust: #c8481c;
+  --color-rust-dark: #a63914;
+  --color-rule: #34302b;
+  --font-sans: var(--font-work-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anton), Impact, ui-sans-serif, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: #161513;
+  color: #ede8df;
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #161513;
+  color: #ede8df;
+  font-family: var(--font-work-sans), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle paper / chalk grain overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+::selection {
+  background-color: #c8481c;
+  color: #ede8df;
+}
+
+/* Focus ring matching the editorial aesthetic */
+:focus-visible {
+  outline: 2px solid #c8481c;
+  outline-offset: 2px;
+}
+
+/* Square-corner utility typography */
+.font-poster {
+  font-family: var(--font-anton), Impact, ui-sans-serif, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }

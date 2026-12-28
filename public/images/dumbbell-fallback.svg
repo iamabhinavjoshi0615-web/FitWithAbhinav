@@ -1,0 +1,35 @@
+<svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="320" cy="268" rx="220" ry="22" fill="#0B0A09" opacity="0.65"/>
+  <!-- Left outer hex head -->
+  <polygon points="88,120 144,120 172,172 144,224 88,224 60,172" fill="#1F1D1B" stroke="#3A352F" stroke-width="2"/>
+  <polygon points="104,132 140,132 158,172 140,212 104,212 86,172" fill="#141311"/>
+  <!-- Left inner hex collar -->
+  <polygon points="154,102 204,102 228,172 204,242 154,242 130,172" fill="#23201E" stroke="#45403A" stroke-width="2"/>
+  <polygon points="160,114 198,114 218,172 198,230 160,230 140,172" fill="#161513"/>
+  <!-- Steel knurled handle -->
+  <rect x="218" y="156" width="204" height="32" fill="#8C8780"/>
+  <rect x="218" y="156" width="204" height="9" fill="#B6B0A6"/>
+  <rect x="218" y="179" width="204" height="9" fill="#595550"/>
+  <!-- Knurling hatch lines -->
+  <g stroke="#3F3B36" stroke-width="1.2" opacity="0.55">
+    <line x1="250" y1="158" x2="262" y2="186"/>
+    <line x1="262" y1="158" x2="274" y2="186"/>
+    <line x1="274" y1="158" x2="286" y2="186"/>
+    <line x1="286" y1="158" x2="298" y2="186"/>
+    <line x1="298" y1="158" x2="310" y2="186"/>
+    <line x1="330" y1="158" x2="342" y2="186"/>
+    <line x1="342" y1="158" x2="354" y2="186"/>
+    <line x1="354" y1="158" x2="366" y2="186"/>
+    <line x1="366" y1="158" x2="378" y2="186"/>
+    <line x1="378" y1="158" x2="390" y2="186"/>
+  </g>
+  <!-- Rust accent band -->
+  <rect x="218" y="154" width="6" height="36" fill="#C8481C"/>
+  <rect x="416" y="154" width="6" height="36" fill="#C8481C"/>
+  <!-- Right inner hex collar -->
+  <polygon points="436,102 486,102 510,172 486,242 436,242 412,172" fill="#23201E" stroke="#45403A" stroke-width="2"/>
+  <polygon points="442,114 480,114 500,172 480,230 442,230 422,172" fill="#161513"/>
+  <!-- Right outer hex head -->
+  <polygon points="496,120 552,120 580,172 552,224 496,224 468,172" fill="#1F1D1B" stroke="#3A352F" stroke-width="2"/>
+  <polygon points="500,132 536,132 554,172 536,212 500,212 482,172" fill="#141311"/>
+</svg>
