@@ -1,13 +1,9 @@
 "use client";
 
-import { ContactShadows, Environment, Lightformer, useGLTF } from "@react-three/drei";
+import { Environment, Lightformer, useGLTF } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Suspense, useEffect, useMemo, useRef } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-
-gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Flip this to true if you place a custom GLB at /public/models/dumbbell.glb.
@@ -16,14 +12,21 @@ gsap.registerPlugin(ScrollTrigger);
 const USE_EXTERNAL_GLB = false;
 const EXTERNAL_GLB_PATH = "/models/dumbbell.glb";
 
-interface DumbbellPose {
-  x: number;
-  y: number;
-  z: number;
-  rotX: number;
-  rotY: number;
-  rotZ: number;
-  scale: number;
+// Approximate total local X-span of the procedural hex dumbbell (used for exact viewport sizing).
+const DUMBBELL_LOCAL_WIDTH = 3.77;
+
+// Two full vertical-axis rotations (720deg) from top to bottom of the page.
+const FULL_SCROLL_ROTATION = Math.PI * 4;
+
+// Watermark opacity: ~35% in the hero, gently boosted below the hero so it stays faintly visible
+// through the 85%-opaque #EDE8DF sections.
+const HERO_OPACITY = 0.35;
+const SCROLLED_OPACITY = 0.68;
+
+function clamp01(value: number): number {
+  if (value <= 0) return 0;
+  if (value >= 1) return 1;
+  return value;
 }
 
 function createKnurlingTextures(): {
@@ -45,13 +48,13 @@ function createKnurlingTextures(): {
     bCtx.fillStyle = "#505050";
     bCtx.fillRect(0, 0, size, size);
 
-    rCtx.fillStyle = "#929292";
+    rCtx.fillStyle = "#969696";
     rCtx.fillRect(0, 0, size, size);
 
     const step = 8;
     bCtx.strokeStyle = "#dcdcdc";
     bCtx.lineWidth = 2.1;
-    rCtx.strokeStyle = "#555555";
+    rCtx.strokeStyle = "#4d4d4d";
     rCtx.lineWidth = 2.0;
 
     for (let i = -size; i < size * 2; i += step) {
@@ -148,88 +151,87 @@ function ProceduralHexDumbbell() {
     };
   }, [resources]);
 
-  const rubberMatProps = {
-    color: "#1b1918",
-    roughness: 0.84,
-    metalness: 0.08,
+  // Dark steel heads tuned to pick up the rust-orange edge light cleanly on light backgrounds
+  const outerSteelProps = {
+    color: "#22201e",
+    metalness: 0.72,
+    roughness: 0.38,
   };
 
-  const rubberCapProps = {
-    color: "#121110",
-    roughness: 0.92,
-    metalness: 0.04,
+  const innerSteelProps = {
+    color: "#2c2926",
+    metalness: 0.78,
+    roughness: 0.34,
+  };
+
+  const endCapProps = {
+    color: "#191715",
+    metalness: 0.62,
+    roughness: 0.44,
   };
 
   return (
     <group>
-      {/* Knurled steel center grip */}
-      <mesh rotation={[0, 0, Math.PI / 2]} castShadow receiveShadow>
+      {/* Knurled dark steel center grip */}
+      <mesh rotation={[0, 0, Math.PI / 2]}>
         <cylinderGeometry args={[0.135, 0.135, 1.56, 36]} />
         <meshStandardMaterial
-          color="#c0bbb2"
+          color="#3a3633"
           metalness={0.88}
-          roughness={0.42}
+          roughness={0.36}
           bumpMap={resources.bumpMap}
-          bumpScale={0.018}
+          bumpScale={0.02}
           roughnessMap={resources.roughnessMap}
         />
       </mesh>
 
-      {/* Smooth steel shoulders */}
+      {/* Dark machined steel shoulders */}
       {[-0.96, 0.96].map((x) => (
         <mesh
           key={`shoulder-${x}`}
           position={[x, 0, 0]}
           rotation={[0, 0, Math.PI / 2]}
-          castShadow
         >
           <cylinderGeometry args={[0.155, 0.155, 0.36, 32]} />
-          <meshStandardMaterial color="#b4aea4" metalness={0.92} roughness={0.28} />
+          <meshStandardMaterial
+            color="#312e2b"
+            metalness={0.92}
+            roughness={0.28}
+          />
         </mesh>
       ))}
 
-      {/* Subtle rust-orange machined collar rings */}
+      {/* Rust-orange machined collar rings */}
       {[-1.08, 1.08].map((x) => (
         <mesh
           key={`ring-${x}`}
           position={[x, 0, 0]}
           rotation={[0, 0, Math.PI / 2]}
         >
-          <cylinderGeometry args={[0.195, 0.195, 0.055, 32]} />
-          <meshStandardMaterial color="#c8481c" metalness={0.35} roughness={0.55} />
+          <cylinderGeometry args={[0.198, 0.198, 0.06, 32]} />
+          <meshStandardMaterial
+            color="#c8481c"
+            emissive="#c8481c"
+            emissiveIntensity={0.25}
+            metalness={0.45}
+            roughness={0.4}
+          />
         </mesh>
       ))}
 
-      {/* Left & Right chamfered hex rubber heads */}
+      {/* Left & Right chamfered dark steel hex heads */}
       {[-1, 1].map((side) => (
         <group key={`head-${side}`} position={[side * 1.48, 0, 0]}>
-          {/* Main hex weight block */}
-          <mesh
-            geometry={resources.outerHex}
-            position={[side * 0.08, 0, 0]}
-            castShadow
-            receiveShadow
-          >
-            <meshStandardMaterial {...rubberMatProps} />
+          <mesh geometry={resources.outerHex} position={[side * 0.08, 0, 0]}>
+            <meshStandardMaterial {...outerSteelProps} />
           </mesh>
 
-          {/* Stepped inner collar */}
-          <mesh
-            geometry={resources.innerHex}
-            position={[side * -0.2, 0, 0]}
-            castShadow
-            receiveShadow
-          >
-            <meshStandardMaterial {...rubberMatProps} />
+          <mesh geometry={resources.innerHex} position={[side * -0.2, 0, 0]}>
+            <meshStandardMaterial {...innerSteelProps} />
           </mesh>
 
-          {/* Outer matte cap face */}
-          <mesh
-            geometry={resources.endCapHex}
-            position={[side * 0.36, 0, 0]}
-            receiveShadow
-          >
-            <meshStandardMaterial {...rubberCapProps} />
+          <mesh geometry={resources.endCapHex} position={[side * 0.36, 0, 0]}>
+            <meshStandardMaterial {...endCapProps} />
           </mesh>
         </group>
       ))}
@@ -237,218 +239,155 @@ function ProceduralHexDumbbell() {
   );
 }
 
-function DumbbellRig({ isMobile }: { isMobile: boolean }) {
-  const groupRef = useRef<THREE.Group>(null);
-  const { size } = useThree();
+interface DumbbellRigProps {
+  isMobile: boolean;
+  containerRef: React.RefObject<HTMLDivElement | null>;
+}
 
-  // Keep subtle alive breath only when near hero; scroll drives primary transforms
-  const idleRef = useRef({ yOffset: 0 });
-  const poseRef = useRef<DumbbellPose>(
-    isMobile
-      ? {
-          x: 1.05,
-          y: 1.48,
-          z: 0,
-          rotX: 0.28,
-          rotY: -0.42,
-          rotZ: -0.22,
-          scale: 0.28,
-        }
-      : {
-          x: 2.38,
-          y: 1.08,
-          z: 0,
-          rotX: 0.3,
-          rotY: -0.45,
-          rotZ: -0.24,
-          scale: 0.48,
-        }
-  );
+function DumbbellRig({ isMobile, containerRef }: DumbbellRigProps) {
+  const spinRef = useRef<THREE.Group>(null);
+  const { viewport } = useThree();
 
-  useFrame((state) => {
-    const g = groupRef.current;
-    if (!g) return;
-    const p = poseRef.current;
-    const t = state.clock.elapsedTime;
-    idleRef.current.yOffset = Math.sin(t * 1.1) * 0.025;
-    g.position.set(p.x, p.y + idleRef.current.yOffset, p.z);
-    g.rotation.set(p.rotX, p.rotY, p.rotZ);
-    g.scale.setScalar(p.scale);
-  });
+  const targetProgressRef = useRef(0);
+  const currentProgressRef = useRef(0);
+  const targetOpacityRef = useRef(HERO_OPACITY);
+  const currentOpacityRef = useRef(HERO_OPACITY);
+
+  // Constant size tied solely to viewport width: ~70% desktop, ~90% mobile.
+  // Never changes on scroll.
+  const targetWidthRatio = isMobile ? 0.9 : 0.7;
+  const fixedScale = (viewport.width * targetWidthRatio) / DUMBBELL_LOCAL_WIDTH;
 
   useEffect(() => {
-    const heroEl = document.getElementById("hero");
-    const goalsEl = document.getElementById("goals");
-    const plansEl = document.getElementById("plans");
-    const contactEl = document.getElementById("contact");
+    const updateScrollTarget = () => {
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const docHeight = document.documentElement.scrollHeight;
+      const viewHeight = window.innerHeight;
+      const maxScroll = Math.max(1, docHeight - viewHeight);
 
-    if (!heroEl || !goalsEl || !plansEl || !contactEl) return;
+      targetProgressRef.current = clamp01(scrollY / maxScroll);
 
-    const p = poseRef.current;
-
-    const ctx = gsap.context(() => {
-      // Hero: small in the upper-right empty white space
-      const heroPose: DumbbellPose = isMobile
-        ? {
-            x: 1.05,
-            y: 1.48,
-            z: 0,
-            rotX: 0.28,
-            rotY: -0.42,
-            rotZ: -0.22,
-            scale: 0.28,
-          }
-        : {
-            x: 2.38,
-            y: 1.08,
-            z: 0,
-            rotX: 0.3,
-            rotY: -0.45,
-            rotZ: -0.24,
-            scale: 0.48,
-          };
-
-      // Goals: grows larger, turns horizontal, moves left
-      const goalsPose: DumbbellPose = isMobile
-        ? {
-            x: -0.72,
-            y: 1.1,
-            z: -0.2,
-            rotX: 0.18,
-            rotY: 0.14,
-            rotZ: 0.0,
-            scale: 0.48,
-          }
-        : {
-            x: -2.2,
-            y: 0.05,
-            z: 0,
-            rotX: 0.16,
-            rotY: 0.12,
-            rotZ: 0.0,
-            scale: 0.9,
-          };
-
-      const plansPose: DumbbellPose = isMobile
-        ? {
-            x: 0.95,
-            y: 1.25,
-            z: -0.8,
-            rotX: 0.42,
-            rotY: -0.88,
-            rotZ: 0.28,
-            scale: 0.38,
-          }
-        : {
-            x: 2.7,
-            y: 0.52,
-            z: -0.35,
-            rotX: 0.42,
-            rotY: -0.92,
-            rotZ: 0.3,
-            scale: 0.58,
-          };
-
-      const floorPose: DumbbellPose = isMobile
-        ? {
-            x: 0.0,
-            y: -1.16,
-            z: 0,
-            rotX: 0.0,
-            rotY: -0.18,
-            rotZ: 0.0,
-            scale: 0.52,
-          }
-        : {
-            x: 0.0,
-            y: -1.04,
-            z: 0,
-            rotX: 0.0,
-            rotY: -0.2,
-            rotZ: 0.0,
-            scale: 0.86,
-          };
-
-      gsap.set(p, heroPose);
-
-      const tl = gsap.timeline({
-        defaults: { ease: "power1.inOut", duration: 1 },
-        scrollTrigger: {
-          trigger: "#home-scroll-root",
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 0.85,
-          invalidateOnRefresh: true,
-        },
-      });
-
-      // Hero -> Goals (turns horizontal and moves left)
-      tl.to(p, { ...goalsPose }, 0.08);
-      // Goals -> Plans (shrinks and moves aside so text stays readable)
-      tl.to(p, { ...plansPose }, 0.48);
-      // Plans -> Contact / Final section (comes to rest on the floor with shadow)
-      tl.to(p, { ...floorPose }, 0.82);
-    });
-
-    ScrollTrigger.refresh();
-    return () => {
-      ctx.revert();
+      // Keep exactly ~35% watermark opacity in the hero, easing up below the hero
+      // so the dumbbell remains faintly visible behind the 85%-opaque #EDE8DF sections.
+      const heroEl = document.getElementById("hero");
+      const heroHeight = heroEl ? heroEl.offsetHeight : viewHeight;
+      const fadeStart = heroHeight * 0.45;
+      const fadeEnd = heroHeight * 0.95;
+      const heroBlend = clamp01((scrollY - fadeStart) / Math.max(1, fadeEnd - fadeStart));
+      targetOpacityRef.current =
+        HERO_OPACITY + (SCROLLED_OPACITY - HERO_OPACITY) * heroBlend;
     };
-  }, [isMobile, size.width]);
+
+    updateScrollTarget();
+    window.addEventListener("scroll", updateScrollTarget, { passive: true });
+    window.addEventListener("resize", updateScrollTarget);
+
+    const resizeObserver = new ResizeObserver(updateScrollTarget);
+    resizeObserver.observe(document.documentElement);
+
+    return () => {
+      window.removeEventListener("scroll", updateScrollTarget);
+      window.removeEventListener("resize", updateScrollTarget);
+      resizeObserver.disconnect();
+    };
+  }, []);
+
+  useFrame((_, delta) => {
+    const dt = Math.min(delta, 0.05);
+    const smoothing = 1 - Math.exp(-8 * dt);
+
+    currentProgressRef.current +=
+      (targetProgressRef.current - currentProgressRef.current) * smoothing;
+
+    if (spinRef.current) {
+      spinRef.current.rotation.y =
+        currentProgressRef.current * FULL_SCROLL_ROTATION;
+    }
+
+    currentOpacityRef.current +=
+      (targetOpacityRef.current - currentOpacityRef.current) * smoothing;
+
+    if (containerRef.current) {
+      containerRef.current.style.opacity = currentOpacityRef.current.toFixed(3);
+    }
+  });
 
   return (
-    <group ref={groupRef}>
-      <Suspense fallback={null}>
-        {USE_EXTERNAL_GLB ? (
-          <ExternalDumbbellModel />
-        ) : (
-          <ProceduralHexDumbbell />
-        )}
-      </Suspense>
+    <group ref={spinRef} position={[0, 0, 0]} scale={fixedScale}>
+      {/* Slight fixed tilt while rotating purely around the world vertical (Y) axis */}
+      <group rotation={[0.14, 0, -0.2]}>
+        <Suspense fallback={null}>
+          {USE_EXTERNAL_GLB ? (
+            <ExternalDumbbellModel />
+          ) : (
+            <ProceduralHexDumbbell />
+          )}
+        </Suspense>
+      </group>
     </group>
   );
 }
 
 export default function DumbbellScene({ isMobile }: { isMobile: boolean }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(true);
+
+  useEffect(() => {
+    const handleVisibility = () => {
+      setIsVisible(!document.hidden);
+    };
+
+    handleVisibility();
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
+  }, []);
+
   return (
     <div
+      ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-30 h-screen w-screen"
+      style={{ opacity: HERO_OPACITY }}
+      className="pointer-events-none fixed inset-0 z-0 h-screen w-screen"
     >
       <Canvas
-        shadows
-        dpr={isMobile ? [1, 1.25] : [1, 1.85]}
-        camera={{ position: [0, 0.25, 5.8], fov: isMobile ? 44 : 38 }}
+        frameloop={isVisible ? "always" : "never"}
+        dpr={isMobile ? [1, 1.25] : [1, 1.75]}
+        camera={{ position: [0, 0, 6], fov: isMobile ? 42 : 38 }}
+        style={{ pointerEvents: "none" }}
         gl={{
           antialias: !isMobile,
           alpha: true,
           powerPreference: "high-performance",
         }}
       >
-        <ambientLight intensity={0.42} color="#ede8df" />
-        <hemisphereLight args={["#f3eee4", "#1b1917", 0.55]} />
+        <ambientLight intensity={0.48} color="#f0ebe2" />
+        <hemisphereLight args={["#f7f3ec", "#1f1d1b", 0.55]} />
 
-        {/* Key soft studio light */}
+        {/* Soft neutral front key light to preserve dark steel form */}
         <directionalLight
-          position={[4.5, 6.2, 4.5]}
-          intensity={1.65}
-          color="#fff4e3"
-          castShadow={!isMobile}
-          shadow-mapSize-width={1024}
-          shadow-mapSize-height={1024}
+          position={[3.5, 5, 5]}
+          intensity={1.35}
+          color="#fff7ea"
         />
 
-        {/* Subtle warm rust-tinted rim light for edge separation */}
+        {/* Strong rust-orange #C8481C edge/rim lights for crisp separation on light backgrounds */}
         <directionalLight
-          position={[-5.2, 2.4, -3.5]}
-          intensity={0.7}
-          color="#e59c7f"
+          position={[-5.5, 2.5, -2.5]}
+          intensity={2.4}
+          color="#c8481c"
+        />
+        <directionalLight
+          position={[5.5, -1.8, -2.8]}
+          intensity={1.9}
+          color="#c8481c"
         />
 
         <Environment resolution={128} frames={1}>
           <Lightformer
             form="rect"
-            intensity={1.6}
+            intensity={1.3}
             color="#f5efe4"
             position={[0, 5, 3]}
             rotation={[Math.PI / 2.5, 0, 0]}
@@ -456,33 +395,31 @@ export default function DumbbellScene({ isMobile }: { isMobile: boolean }) {
           />
           <Lightformer
             form="rect"
-            intensity={0.9}
-            color="#d8d0c4"
-            position={[-5, 2, 0]}
-            rotation={[0, Math.PI / 2, 0]}
-            scale={[6, 3, 1]}
+            intensity={2.4}
+            color="#c8481c"
+            position={[-5, 1.5, -2]}
+            rotation={[0, Math.PI / 2.4, 0]}
+            scale={[6, 3.5, 1]}
           />
           <Lightformer
             form="rect"
-            intensity={0.75}
+            intensity={2.2}
             color="#c8481c"
-            position={[5, 0.5, -3]}
-            rotation={[0, -Math.PI / 1.6, 0]}
-            scale={[4, 3, 1]}
+            position={[5, -0.5, -2.5]}
+            rotation={[0, -Math.PI / 2.2, 0]}
+            scale={[6, 3.5, 1]}
+          />
+          <Lightformer
+            form="rect"
+            intensity={0.9}
+            color="#a9a299"
+            position={[0, -4, 2]}
+            rotation={[-Math.PI / 2.5, 0, 0]}
+            scale={[8, 3, 1]}
           />
         </Environment>
 
-        <DumbbellRig isMobile={isMobile} />
-
-        <ContactShadows
-          position={[0, -1.62, 0]}
-          opacity={0.55}
-          scale={isMobile ? 6.5 : 9.5}
-          blur={isMobile ? 2.6 : 2.3}
-          far={4.2}
-          resolution={isMobile ? 256 : 512}
-          color="#090807"
-        />
+        <DumbbellRig isMobile={isMobile} containerRef={containerRef} />
       </Canvas>
     </div>
   );
