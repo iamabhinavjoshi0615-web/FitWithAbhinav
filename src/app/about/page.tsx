@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { COACH_PLACEHOLDERS, SITE, getWhatsAppUrl } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "About Abhinav Joshi",
@@ -34,72 +33,48 @@ export default function AboutPage() {
             About the Coach
           </p>
           <h1 className="font-poster mt-3 text-5xl leading-[0.95] text-bone sm:text-7xl">
-            {SITE.coachName}
+            Abhinav Joshi
           </h1>
 
           <div className="mt-8 space-y-5 border-t border-rule pt-8 text-base leading-relaxed text-bone/90 sm:text-lg">
             <p>
-              I started {SITE.name} to offer honest online coaching for people in
-              India who want real structure without extreme diets or generic
-              templates.
+              Hi, I&apos;m Abhinav. I started FitWithAbhinav because getting fit
+              shouldn&apos;t mean copying someone else&apos;s routine or giving
+              up the food you grew up with.
             </p>
             <p className="text-bone-muted">
-              Most fitness advice ignores how people actually eat and train —
-              shared family kitchens, long workdays, college schedules, and
-              limited equipment. My job is to write a workout and diet plan you
-              can follow consistently, week after week.
+              Most of us train around real life: college, long workdays, family
+              meals and a gym that may not have every machine. So your plan is
+              built around that. We look at your goal, your schedule, what you
+              eat and the equipment you have, and then work out something you
+              can actually stick to.
             </p>
-          </div>
-
-          <div className="mt-12 grid gap-px border border-rule bg-rule sm:grid-cols-2">
-            <section className="bg-charcoal-panel p-6 sm:p-7">
-              <div className="flex items-center justify-between gap-2 border-b border-rule pb-3">
-                <h2 className="font-poster text-2xl text-bone">
-                  Certifications
-                </h2>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-rust">
-                  Placeholder
-                </span>
-              </div>
-              <ul className="mt-4 space-y-3 text-sm leading-relaxed text-bone-muted">
-                {COACH_PLACEHOLDERS.certifications.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </section>
-
-            <section className="bg-charcoal-panel p-6 sm:p-7">
-              <div className="flex items-center justify-between gap-2 border-b border-rule pb-3">
-                <h2 className="font-poster text-2xl text-bone">Experience</h2>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-rust">
-                  Placeholder
-                </span>
-              </div>
-              <ul className="mt-4 space-y-3 text-sm leading-relaxed text-bone-muted">
-                {COACH_PLACEHOLDERS.experience.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </section>
+            <p className="text-bone-muted">
+              I don&apos;t believe in crash diets or overnight results. Progress
+              comes from simple things done consistently, and my job is to make
+              those things clear for you.
+            </p>
+            <p>
+              If you&apos;re ready to start, or just have a question, send me a
+              message.
+            </p>
           </div>
 
           <div className="mt-10 flex flex-wrap items-center gap-6">
+            <a
+              href="https://wa.me/917415917942"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block bg-rust px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-bone transition-colors hover:bg-rust-dark sm:text-sm"
+            >
+              Message me on WhatsApp
+            </a>
             <Link
               href="/services"
-              className="inline-block bg-rust px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-bone transition-colors hover:bg-rust-dark sm:text-sm"
+              className="border-b border-bone pb-1 text-sm font-medium text-bone transition-colors hover:border-rust hover:text-rust"
             >
               See plans from ₹999
             </Link>
-            <a
-              href={getWhatsAppUrl(
-                "Hi Abhinav, I read your About page and want to ask about coaching."
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border-b border-bone pb-1 text-sm font-medium text-bone transition-colors hover:border-rust hover:text-rust"
-            >
-              Message Abhinav on WhatsApp
-            </a>
           </div>
         </div>
       </div>
