@@ -346,7 +346,34 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. CONTACT / FLOOR REST */}
+      {/* 5. LEARN PREVIEW */}
+      <section
+        id="learn"
+        className="relative z-10 border-b border-[#CFC8BC] bg-[#EDE8DF]/85 py-16 text-charcoal sm:py-20"
+      >
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rust">
+                Learn
+              </p>
+              <p className="mt-3 text-base leading-relaxed text-charcoal sm:text-lg">
+                Losing about 0.5 to 1 kg a week is a steady pace. People who
+                lose weight gradually are more likely to keep it off than those
+                who lose it quickly.
+              </p>
+            </div>
+            <Link
+              href="/learn"
+              className="w-fit shrink-0 border-b border-charcoal pb-1 text-xs font-semibold uppercase tracking-[0.14em] text-charcoal transition-colors hover:border-rust hover:text-rust"
+            >
+              Read the articles
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. CONTACT / FLOOR REST */}
       <section
         id="contact"
         className="relative z-10 min-h-[72vh] bg-[#EDE8DF]/85 pb-52 pt-24 text-charcoal sm:pb-64 sm:pt-32"

@@ -64,6 +64,14 @@ export interface Transformation {
   };
 }
 
+export interface LearnArticle {
+  number: string;
+  title: string;
+  body: string;
+  sourceUrl: string;
+  sourceLabel: string;
+}
+
 export const SITE = {
   name: "FitWithAbhinav",
   coachName: "Abhinav Joshi",
@@ -90,6 +98,7 @@ export const NAV_LINKS = [
   { href: "/services", label: "Services" },
   { href: "/work", label: "How it works" },
   { href: "/transformations", label: "Transformations" },
+  { href: "/learn", label: "Learn" },
 ] as const;
 
 export const GOALS = [
@@ -441,6 +450,48 @@ export const TRANSFORMATIONS: Transformation[] = [
     afterImage: "/images/transformations/client2-after-v2.jpg",
   },
 ];
+
+export const LEARN_ARTICLES: LearnArticle[] = [
+  {
+    number: "01",
+    title: "Muscle growth: How much protein?",
+    body: "A large 2018 review found that for people doing strength training, muscle gains from extra protein levelled off at around 1.6 g per kg of body weight a day on average. Some people may benefit from a little more. If you have kidney disease or another health condition, ask your doctor first.",
+    sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5867436/",
+    sourceLabel: "pmc.ncbi.nlm.nih.gov",
+  },
+  {
+    number: "02",
+    title: "Training: More sets, up to a point",
+    body: "Research shows that doing more weekly sets for a muscle tends to build more of it. Start with an amount you can recover from and increase gradually. More is not useful if your form or recovery suffers.",
+    sourceUrl: "https://pubmed.ncbi.nlm.nih.gov/27433992/",
+    sourceLabel: "pubmed.ncbi.nlm.nih.gov",
+  },
+  {
+    number: "03",
+    title: "Fat loss: Slow is better",
+    body: "Losing about 0.5 to 1 kg a week is a steady pace. People who lose weight gradually are more likely to keep it off than those who lose it quickly.",
+    sourceUrl: "https://www.cdc.gov/healthy-weight-growth/losing-weight",
+    sourceLabel: "cdc.gov",
+  },
+  {
+    number: "04",
+    title: "Health: The weekly minimum",
+    body: "The World Health Organization advises adults to get 150 to 300 minutes of moderate activity a week, and to train all major muscle groups on 2 or more days.",
+    sourceUrl:
+      "https://www.who.int/europe/news-room/fact-sheets/item/physical-activity",
+    sourceLabel: "who.int",
+  },
+  {
+    number: "05",
+    title: "Posing: The four quarter turns",
+    body: "In IFBB Men's Physique, athletes are judged through quarter turns: right, back, right again and front. Practise the transitions as much as the poses. Rules differ between federations, so check yours.",
+    sourceUrl:
+      "https://ifbb.com/wp-content/uploads/2025/04/Mens-Physique-2024.pdf",
+    sourceLabel: "ifbb.com",
+  },
+];
+
+export const LEARN_NOTE = "General information, not medical advice.";
 
 export const COACH_PLACEHOLDERS = {
   certifications: [
