@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Work_Sans } from "next/font/google";
+import { DeadliftLoader } from "@/components/DeadliftLoader";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { SITE } from "@/data/site";
@@ -51,9 +52,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${anton.variable} ${workSans.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem("fwa_loader_seen")==="1"){document.documentElement.dataset.fwaLoaderSeen="1"}}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="flex min-h-full flex-col bg-charcoal text-bone">
+        <DeadliftLoader />
         <Navbar />
         <main className="relative flex-1">{children}</main>
         <Footer />
