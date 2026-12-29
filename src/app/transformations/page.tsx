@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TransformationFlipCard } from "@/components/TransformationFlipCard";
 import { TransformationSideBySide } from "@/components/TransformationSideBySide";
 import { TransformationSlider } from "@/components/TransformationSlider";
 import { SITE, TRANSFORMATIONS, getWhatsAppUrl } from "@/data/site";
@@ -32,7 +33,9 @@ export default function TransformationsPage() {
 
       <div className="mt-12 flex max-w-2xl flex-col gap-10">
         {TRANSFORMATIONS.map((item) =>
-          item.layout === "side-by-side" ? (
+          item.layout === "flip" ? (
+            <TransformationFlipCard key={item.id} item={item} />
+          ) : item.layout === "side-by-side" ? (
             <TransformationSideBySide key={item.id} item={item} />
           ) : (
             <TransformationSlider key={item.id} item={item} />
