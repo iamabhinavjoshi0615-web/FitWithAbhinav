@@ -404,9 +404,6 @@ export default function HomePage() {
               >
                 Message Abhinav on WhatsApp
               </a>
-              <p className="mt-4 text-xs uppercase tracking-[0.14em] text-[#4F4A43]">
-                {SITE.phoneDisplay} / {SITE.email}
-              </p>
             </div>
           </div>
         </div>
