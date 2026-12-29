@@ -23,7 +23,7 @@ export function TransformationSideBySide({ item }: { item: Transformation }) {
         </div>
 
         <div className="flex flex-col bg-charcoal-deep">
-          <div className="border-b border-rule bg-rust px-3 py-1.5">
+          <div className="border-b border-rule bg-green-700 px-3 py-1.5">
             <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-bone">
               After
             </span>
