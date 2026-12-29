@@ -55,6 +55,7 @@ export interface WorkStep {
 export interface Transformation {
   id: string;
   title: string;
+  layout: "slider" | "side-by-side";
   beforeImage: string;
   afterImage: string;
   afterTransform?: {
@@ -428,12 +429,20 @@ export const TRANSFORMATIONS: Transformation[] = [
   {
     id: "client-01",
     title: "Weight gain",
+    layout: "slider",
     beforeImage: "/images/transformations/client1-before.jpg",
     afterImage: "/images/transformations/client1-after.jpg",
     afterTransform: {
       scale: 1.66,
       origin: "50% 52.5%",
     },
+  },
+  {
+    id: "client-02",
+    title: "Gained 5 kg lean muscle mass",
+    layout: "side-by-side",
+    beforeImage: "/images/transformations/client2-before-v2.jpg",
+    afterImage: "/images/transformations/client2-after-v2.jpg",
   },
 ];
 

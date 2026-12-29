@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TransformationSideBySide } from "@/components/TransformationSideBySide";
 import { TransformationSlider } from "@/components/TransformationSlider";
 import { SITE, TRANSFORMATIONS, getWhatsAppUrl } from "@/data/site";
 
@@ -29,10 +30,14 @@ export default function TransformationsPage() {
         </p>
       </div>
 
-      <div className="mt-12 max-w-2xl">
-        {TRANSFORMATIONS.map((item) => (
-          <TransformationSlider key={item.id} item={item} />
-        ))}
+      <div className="mt-12 flex max-w-2xl flex-col gap-10">
+        {TRANSFORMATIONS.map((item) =>
+          item.layout === "side-by-side" ? (
+            <TransformationSideBySide key={item.id} item={item} />
+          ) : (
+            <TransformationSlider key={item.id} item={item} />
+          )
+        )}
       </div>
 
       <div className="mt-16 flex flex-wrap items-center gap-6 border-t border-rule pt-10">
