@@ -6,7 +6,7 @@ import { SITE, TRANSFORMATIONS, getWhatsAppUrl } from "@/data/site";
 export const metadata: Metadata = {
   title: "Transformations",
   description:
-    "Client transformation placeholders for FitWithAbhinav. Before and after sliders ready for verified client results.",
+    "Client transformation results for FitWithAbhinav. Compare before and after photos with an interactive slider.",
 };
 
 export default function TransformationsPage() {
@@ -21,9 +21,7 @@ export default function TransformationsPage() {
             Before &amp; After
           </h1>
           <p className="mt-4 text-base leading-relaxed text-bone-muted">
-            Drag each slider to compare before and after frames. These slots are
-            clearly marked placeholders and will be updated only with verified
-            client photos and feedback.
+            Drag the slider to compare before and after photos.
           </p>
         </div>
         <p className="border-l-2 border-rust pl-4 text-sm font-medium text-bone">
@@ -31,7 +29,7 @@ export default function TransformationsPage() {
         </p>
       </div>
 
-      <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-12 max-w-2xl">
         {TRANSFORMATIONS.map((item) => (
           <TransformationSlider key={item.id} item={item} />
         ))}

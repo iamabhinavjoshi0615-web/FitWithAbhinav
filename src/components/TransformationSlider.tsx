@@ -1,33 +1,81 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { Transformation } from "@/data/site";
 
 export function TransformationSlider({ item }: { item: Transformation }) {
   const [position, setPosition] = useState(50);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const draggingRef = useRef(false);
+
+  const updateFromClientX = (clientX: number) => {
+    const frame = frameRef.current;
+    if (!frame) return;
+    const rect = frame.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const next = ((clientX - rect.left) / rect.width) * 100;
+    setPosition(Math.min(100, Math.max(0, next)));
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    draggingRef.current = true;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    updateFromClientX(e.clientX);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!draggingRef.current) return;
+    updateFromClientX(e.clientX);
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!draggingRef.current) return;
+    draggingRef.current = false;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+  };
+
+  const afterStyle = item.afterTransform
+    ? {
+        transform: `scale(${item.afterTransform.scale})`,
+        transformOrigin: item.afterTransform.origin,
+      }
+    : undefined;
 
   return (
-    <article className="flex h-full flex-col border border-rule bg-charcoal-panel">
-      <div className="relative aspect-[8/9] w-full select-none overflow-hidden bg-charcoal-deep">
+    <article className="flex flex-col border border-rule bg-charcoal-panel">
+      <div
+        ref={frameRef}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        className="relative aspect-[7/6] w-full cursor-ew-resize touch-pan-y select-none overflow-hidden bg-charcoal-deep focus-within:ring-2 focus-within:ring-inset focus-within:ring-rust"
+      >
         <Image
           src={item.afterImage}
-          alt={`${item.slot} after placeholder`}
+          alt={`${item.title} — after`}
           fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover"
+          sizes="(max-width: 768px) 100vw, 672px"
+          draggable={false}
+          className="pointer-events-none object-cover object-center"
+          style={afterStyle}
         />
 
         <div
-          className="absolute inset-0 overflow-hidden"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
           style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
         >
           <Image
             src={item.beforeImage}
-            alt={`${item.slot} before placeholder`}
+            alt={`${item.title} — before`}
             fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 672px"
+            draggable={false}
+            className="pointer-events-none object-cover object-center"
           />
         </div>
 
@@ -53,31 +101,18 @@ export function TransformationSlider({ item }: { item: Transformation }) {
           type="range"
           min={0}
           max={100}
+          step={0.5}
           value={position}
           onChange={(e) => setPosition(Number(e.target.value))}
-          aria-label={`Compare before and after for ${item.slot}`}
-          className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+          aria-label={`Compare before and after for ${item.title}`}
+          className="sr-only"
         />
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 border-t border-rule p-5 sm:p-6">
-        <div className="flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.14em]">
-          <span className="text-rust">Placeholder</span>
-          <span className="text-bone-muted">{item.slot}</span>
-        </div>
-
-        <div>
-          <h2 className="font-poster text-2xl leading-tight text-bone">
-            {item.goal}
-          </h2>
-          <p className="mt-1 text-xs uppercase tracking-[0.12em] text-bone-muted">
-            {item.duration}
-          </p>
-        </div>
-
-        <p className="mt-auto border-t border-rule pt-3 text-sm leading-relaxed text-bone-muted">
-          {item.feedback}
-        </p>
+      <div className="border-t border-rule p-5 sm:p-6">
+        <h2 className="font-poster text-2xl leading-tight text-bone sm:text-3xl">
+          {item.title}
+        </h2>
       </div>
     </article>
   );

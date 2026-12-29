@@ -54,13 +54,13 @@ export interface WorkStep {
 
 export interface Transformation {
   id: string;
-  slot: string;
-  goal: string;
-  duration: string;
+  title: string;
   beforeImage: string;
   afterImage: string;
-  feedback: string;
-  isPlaceholder: boolean;
+  afterTransform?: {
+    scale: number;
+    origin: string;
+  };
 }
 
 export const SITE = {
@@ -426,37 +426,14 @@ export const WORK_STEPS: WorkStep[] = [
 
 export const TRANSFORMATIONS: Transformation[] = [
   {
-    id: "slot-01",
-    slot: "Placeholder 01",
-    goal: "Fat Loss — Goal Placeholder",
-    duration: "Duration placeholder (to be added)",
-    beforeImage: "/images/before-placeholder.svg",
-    afterImage: "/images/after-placeholder.svg",
-    feedback:
-      "Placeholder for verified client feedback. Do not publish invented testimonials.",
-    isPlaceholder: true,
-  },
-  {
-    id: "slot-02",
-    slot: "Placeholder 02",
-    goal: "Muscle Gain — Goal Placeholder",
-    duration: "Duration placeholder (to be added)",
-    beforeImage: "/images/before-placeholder.svg",
-    afterImage: "/images/after-placeholder.svg",
-    feedback:
-      "Placeholder for verified client feedback. Do not publish invented testimonials.",
-    isPlaceholder: true,
-  },
-  {
-    id: "slot-03",
-    slot: "Placeholder 03",
-    goal: "General Fitness — Goal Placeholder",
-    duration: "Duration placeholder (to be added)",
-    beforeImage: "/images/before-placeholder.svg",
-    afterImage: "/images/after-placeholder.svg",
-    feedback:
-      "Placeholder for verified client feedback. Do not publish invented testimonials.",
-    isPlaceholder: true,
+    id: "client-01",
+    title: "Weight gain",
+    beforeImage: "/images/transformations/client1-before.jpg",
+    afterImage: "/images/transformations/client1-after.jpg",
+    afterTransform: {
+      scale: 1.66,
+      origin: "50% 52.5%",
+    },
   },
 ];
 
