@@ -30,7 +30,7 @@ export default function HomePage() {
         {/* Top-left headline (+ desktop CTAs) */}
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-8 sm:px-8 sm:pt-12 md:pt-10 lg:pt-12">
           <div className="max-w-xl lg:max-w-2xl">
-            <h1 className="font-poster text-[clamp(3rem,8vw,6.2rem)] leading-[0.94] text-charcoal">
+            <h1 className="font-poster text-[clamp(2.65rem,7.8vw,6.2rem)] leading-[0.94] text-charcoal">
               Train with a plan made for you.
             </h1>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-[#4F4A43] sm:text-base">
@@ -169,7 +169,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <ol className="mt-10 grid gap-8 md:grid-cols-5">
+          <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
             {WORK_STEPS.map((step) => (
               <li
                 key={step.number}
@@ -331,7 +331,7 @@ export default function HomePage() {
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm">
               <Link
                 href="/services"
-                className="inline-block bg-rust px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-bone transition-colors hover:bg-rust-dark"
+                className="inline-block w-full bg-rust px-7 py-4 text-center text-xs font-semibold uppercase tracking-[0.16em] text-bone transition-colors hover:bg-rust-dark sm:w-auto"
               >
                 See full pricing & comparison
               </Link>

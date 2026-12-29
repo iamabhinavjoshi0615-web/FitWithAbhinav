@@ -62,12 +62,12 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
+        className={`sticky top-0 z-50 border-b backdrop-blur-md backdrop-saturate-150 transition-colors duration-300 ${
           open
-            ? "border-transparent bg-charcoal text-bone"
+            ? "border-transparent bg-charcoal/90 text-bone"
             : isLight
-              ? "border-[#E5E2DC] bg-[#FFFFFF] text-charcoal"
-              : "border-rule bg-charcoal text-bone"
+              ? "border-charcoal/10 bg-white/65 text-charcoal"
+              : "border-bone/12 bg-charcoal/72 text-bone"
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
@@ -156,7 +156,8 @@ export function Navbar() {
         aria-modal="true"
         aria-label="Mobile navigation"
         aria-hidden={!open}
-        className={`fixed inset-0 z-40 flex flex-col items-center bg-charcoal px-6 pt-32 pb-12 transition-[opacity,visibility] duration-300 ease-out motion-reduce:transition-none lg:hidden ${
+        data-lenis-prevent
+        className={`fixed inset-0 z-40 flex flex-col items-center overflow-x-hidden overflow-y-auto overscroll-contain bg-charcoal/88 backdrop-blur-xl px-6 pt-28 pb-12 transition-[opacity,visibility] duration-300 ease-out motion-reduce:transition-none lg:hidden ${
           open
             ? "visible opacity-100 pointer-events-auto"
             : "invisible opacity-0 pointer-events-none"

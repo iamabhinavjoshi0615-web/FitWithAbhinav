@@ -322,7 +322,7 @@ export default function DumbbellScene({ isMobile }: { isMobile: boolean }) {
       ref={containerRef}
       aria-hidden="true"
       style={{ opacity: HERO_LINE_OPACITY }}
-      className="pointer-events-none fixed inset-0 z-0 h-screen w-screen"
+      className="pointer-events-none fixed inset-0 z-0 h-screen w-screen will-change-[opacity,transform]"
     >
       <Canvas
         frameloop={isVisible ? "always" : "never"}

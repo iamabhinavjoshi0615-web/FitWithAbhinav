@@ -3,6 +3,7 @@ import { Anton, Work_Sans } from "next/font/google";
 import { DeadliftLoader } from "@/components/DeadliftLoader";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { SITE } from "@/data/site";
 import "./globals.css";
 
@@ -63,6 +64,7 @@ export default function RootLayout({
         />
       </head>
       <body className="flex min-h-full flex-col bg-charcoal text-bone">
+        <SmoothScroll />
         <DeadliftLoader />
         <Navbar />
         <main className="relative flex-1">{children}</main>

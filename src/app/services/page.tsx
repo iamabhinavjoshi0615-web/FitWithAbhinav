@@ -108,7 +108,7 @@ export default function ServicesPage() {
         <h2 className="font-poster text-3xl text-bone sm:text-4xl">
           Plan comparison
         </h2>
-        <div className="mt-6 overflow-x-auto border border-rule">
+        <div className="mt-6 overflow-x-auto overscroll-x-contain border border-rule">
           <table className="w-full min-w-[720px] border-collapse text-left">
             <thead>
               <tr className="border-b border-rule bg-charcoal-panel">
