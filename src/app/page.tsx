@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { HomeDumbbellLayer } from "@/components/HomeDumbbellLayer";
+import { PlanWhatsAppLink } from "@/components/PlanWhatsAppLink";
 import {
   GOALS,
   HOME_PLAN_PREVIEW,
@@ -47,16 +48,14 @@ export default function HomePage() {
               >
                 See plans from ₹599
               </Link>
-              <a
+              <PlanWhatsAppLink
                 href={getWhatsAppUrl(
                   "Hi Abhinav, I visited FitWithAbhinav and want to talk about a plan."
                 )}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="border-b border-charcoal pb-1 text-sm font-medium text-charcoal transition-colors hover:border-rust hover:text-rust"
               >
                 Message on WhatsApp
-              </a>
+              </PlanWhatsAppLink>
             </div>
           </div>
         </div>
@@ -82,16 +81,14 @@ export default function HomePage() {
           >
             See plans from ₹599
           </Link>
-          <a
+          <PlanWhatsAppLink
             href={getWhatsAppUrl(
               "Hi Abhinav, I visited FitWithAbhinav and want to talk about a plan."
             )}
-            target="_blank"
-            rel="noopener noreferrer"
             className="border-b border-charcoal pb-1 text-sm font-medium text-charcoal transition-colors hover:border-rust hover:text-rust"
           >
             Message on WhatsApp
-          </a>
+          </PlanWhatsAppLink>
         </div>
       </section>
 
@@ -215,16 +212,15 @@ export default function HomePage() {
                 session, or pair it with a 30-day diet and workout plan.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-6">
-                <a
+                <PlanWhatsAppLink
                   href={getWhatsAppUrl(
                     "Hi Abhinav, I want to ask about Posing Coaching."
                   )}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  planName="Posing Coaching"
                   className="inline-block bg-rust px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-bone transition-colors hover:bg-rust-dark"
                 >
                   Book posing on WhatsApp
-                </a>
+                </PlanWhatsAppLink>
                 <Link
                   href="/services#posing"
                   className="border-b border-charcoal pb-1 text-sm font-medium text-charcoal transition-colors hover:border-rust hover:text-rust"
@@ -394,16 +390,14 @@ export default function HomePage() {
             </div>
 
             <div className="md:col-span-4 md:text-right">
-              <a
+              <PlanWhatsAppLink
                 href={getWhatsAppUrl(
                   "Hi Abhinav, I want to start coaching and have a few questions."
                 )}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="inline-block w-full bg-rust px-8 py-5 text-center text-xs font-semibold uppercase tracking-[0.16em] text-bone transition-colors hover:bg-rust-dark sm:w-auto sm:text-sm"
               >
                 Message Abhinav on WhatsApp
-              </a>
+              </PlanWhatsAppLink>
             </div>
           </div>
         </div>

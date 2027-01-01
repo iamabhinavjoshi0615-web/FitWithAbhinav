@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PlanWhatsAppLink } from "@/components/PlanWhatsAppLink";
 import { WORK_STEPS, getWhatsAppUrl } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -59,16 +60,14 @@ export default function WorkPage() {
         >
           See plans from ₹999
         </Link>
-        <a
+        <PlanWhatsAppLink
           href={getWhatsAppUrl(
             "Hi Abhinav, I read the How I Work page and want to get started."
           )}
-          target="_blank"
-          rel="noopener noreferrer"
           className="border-b border-bone pb-1 text-sm font-medium text-bone transition-colors hover:border-rust hover:text-rust"
         >
           Message Abhinav on WhatsApp
-        </a>
+        </PlanWhatsAppLink>
       </div>
     </div>
   );

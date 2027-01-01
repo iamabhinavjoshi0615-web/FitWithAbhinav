@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { PlanWhatsAppLink } from "@/components/PlanWhatsAppLink";
 import {
   COMPARISON_ROWS,
   FAQS,
@@ -83,10 +84,9 @@ export default function ServicesPage() {
                   </div>
 
                   <div className="md:col-span-4 md:flex md:justify-end">
-                    <a
+                    <PlanWhatsAppLink
                       href={getWhatsAppUrl(item.whatsappMessage)}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      planName={`${item.name} · ${item.price}`}
                       className={`inline-block w-full px-5 py-3.5 text-center text-xs font-semibold uppercase tracking-[0.15em] transition-colors sm:w-auto ${
                         item.highlight
                           ? "bg-rust text-bone hover:bg-rust-dark"
@@ -94,7 +94,7 @@ export default function ServicesPage() {
                       }`}
                     >
                       {item.ctaLabel}
-                    </a>
+                    </PlanWhatsAppLink>
                   </div>
                 </div>
               ))}
@@ -189,16 +189,14 @@ export default function ServicesPage() {
         <p className="text-sm text-bone-muted">
           Not sure which option fits you? Ask directly before deciding.
         </p>
-        <a
+        <PlanWhatsAppLink
           href={getWhatsAppUrl(
             "Hi Abhinav, help me choose the right plan or posing coaching option."
           )}
-          target="_blank"
-          rel="noopener noreferrer"
           className="mt-4 inline-block border-b border-bone pb-1 text-sm font-medium text-bone transition-colors hover:border-rust hover:text-rust"
         >
           Message Abhinav on WhatsApp
-        </a>
+        </PlanWhatsAppLink>
       </div>
     </div>
   );

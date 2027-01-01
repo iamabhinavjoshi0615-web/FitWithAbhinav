@@ -1,3 +1,4 @@
+import { PlanWhatsAppLink } from "@/components/PlanWhatsAppLink";
 import { getWhatsAppUrl, type Plan } from "@/data/site";
 
 export function PricingCard({ plan }: { plan: Plan }) {
@@ -46,10 +47,9 @@ export function PricingCard({ plan }: { plan: Plan }) {
         ))}
       </ul>
 
-      <a
+      <PlanWhatsAppLink
         href={getWhatsAppUrl(plan.whatsappMessage)}
-        target="_blank"
-        rel="noopener noreferrer"
+        planName={`${plan.name} · ${plan.price}`}
         className={`mt-9 block px-6 py-4 text-center text-xs font-semibold uppercase tracking-[0.16em] transition-colors sm:text-sm ${
           plan.recommended
             ? "bg-rust text-bone hover:bg-rust-dark"
@@ -57,7 +57,7 @@ export function PricingCard({ plan }: { plan: Plan }) {
         }`}
       >
         {plan.ctaLabel}
-      </a>
+      </PlanWhatsAppLink>
     </article>
   );
 }

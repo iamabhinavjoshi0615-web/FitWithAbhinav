@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PlanWhatsAppLink } from "@/components/PlanWhatsAppLink";
 import { TransformationFlipCard } from "@/components/TransformationFlipCard";
 import { TransformationSideBySide } from "@/components/TransformationSideBySide";
 import { TransformationSlider } from "@/components/TransformationSlider";
@@ -50,16 +51,14 @@ export default function TransformationsPage() {
         >
           See plans from ₹999
         </Link>
-        <a
+        <PlanWhatsAppLink
           href={getWhatsAppUrl(
             "Hi Abhinav, I want to start working on my goal. Please share the plan details."
           )}
-          target="_blank"
-          rel="noopener noreferrer"
           className="border-b border-bone pb-1 text-sm font-medium text-bone transition-colors hover:border-rust hover:text-rust"
         >
           Message Abhinav on WhatsApp
-        </a>
+        </PlanWhatsAppLink>
       </div>
     </div>
   );

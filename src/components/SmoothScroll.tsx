@@ -36,7 +36,20 @@ export function SmoothScroll() {
     setup();
     mediaReduced.addEventListener("change", setup);
 
+    const handleScrollLock = (event: Event) => {
+      const locked = Boolean((event as CustomEvent<{ locked?: boolean }>).detail?.locked);
+      if (!lenisRef.current) return;
+      if (locked) {
+        lenisRef.current.stop();
+      } else {
+        lenisRef.current.start();
+      }
+    };
+
+    window.addEventListener("fwa-scroll-lock", handleScrollLock);
+
     return () => {
+      window.removeEventListener("fwa-scroll-lock", handleScrollLock);
       mediaReduced.removeEventListener("change", setup);
       if (instance) {
         instance.destroy();

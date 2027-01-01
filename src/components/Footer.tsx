@@ -120,7 +120,13 @@ export function Footer() {
 
         <div className="mt-14 border-t border-rule pt-6">
           <p className="max-w-3xl text-xs leading-relaxed text-bone-muted">
-            {SITE.disclaimer}
+            {SITE.disclaimer}{" "}
+            <Link
+              href="/disclaimer"
+              className="border-b border-bone-muted/50 text-bone transition-colors hover:border-rust hover:text-rust"
+            >
+              Read full disclaimer
+            </Link>
           </p>
           <div className="mt-5 flex flex-col justify-between gap-2 text-xs text-bone-muted/80 sm:flex-row">
             <p>© 2026 {SITE.name}. All rights reserved.</p>
