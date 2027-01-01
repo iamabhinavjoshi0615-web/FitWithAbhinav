@@ -8,9 +8,10 @@ import {
 export function DisclaimerContent({
   variant = "modal",
 }: {
-  variant?: "modal" | "page";
+  variant?: "modal" | "page" | "paper";
 }) {
   const isPage = variant === "page";
+  const isPaper = variant === "paper";
 
   return (
     <div className={isPage ? "space-y-8" : "space-y-5"}>
@@ -18,7 +19,9 @@ export function DisclaimerContent({
         className={
           isPage
             ? "text-base leading-relaxed text-bone sm:text-lg sm:leading-[1.7]"
-            : "text-sm leading-relaxed text-bone"
+            : isPaper
+              ? "text-sm leading-relaxed text-charcoal"
+              : "text-sm leading-relaxed text-bone"
         }
       >
         {DISCLAIMER_INTRO}
@@ -26,8 +29,8 @@ export function DisclaimerContent({
 
       <div
         className={
-          isPage
-            ? "divide-y divide-rule border-y border-rule"
+          isPaper
+            ? "divide-y divide-[#cfc8bc] border-y border-[#cfc8bc]"
             : "divide-y divide-rule border-y border-rule"
         }
       >
@@ -49,7 +52,9 @@ export function DisclaimerContent({
               className={
                 isPage
                   ? "mt-3 text-base leading-relaxed text-bone-muted sm:leading-[1.7]"
-                  : "mt-2 text-sm leading-relaxed text-bone-muted"
+                  : isPaper
+                    ? "mt-2 text-sm leading-relaxed text-[#4f4a43]"
+                    : "mt-2 text-sm leading-relaxed text-bone-muted"
               }
             >
               {section.body}
@@ -59,7 +64,9 @@ export function DisclaimerContent({
                 className={
                   isPage
                     ? "mt-4 space-y-2 text-base text-bone-muted"
-                    : "mt-2.5 space-y-1.5 text-sm text-bone-muted"
+                    : isPaper
+                      ? "mt-2.5 space-y-1.5 text-sm text-[#4f4a43]"
+                      : "mt-2.5 space-y-1.5 text-sm text-bone-muted"
                 }
               >
                 {section.items.map((item) => (
@@ -83,7 +90,11 @@ export function DisclaimerContent({
 
       <section
         className={`border-l-2 border-rust ${
-          isPage ? "bg-charcoal-panel p-6 sm:p-8" : "bg-charcoal-panel px-4 py-3.5"
+          isPage
+            ? "bg-charcoal-panel p-6 sm:p-8"
+            : isPaper
+              ? "bg-[#e3ddd2] px-4 py-3.5"
+              : "bg-charcoal-panel px-4 py-3.5"
         }`}
       >
         <h2
@@ -99,7 +110,9 @@ export function DisclaimerContent({
           className={
             isPage
               ? "mt-3 text-base leading-relaxed text-bone-muted sm:leading-[1.7]"
-              : "mt-2 text-sm leading-relaxed text-bone-muted"
+              : isPaper
+                ? "mt-2 text-sm leading-relaxed text-[#4f4a43]"
+                : "mt-2 text-sm leading-relaxed text-bone-muted"
           }
         >
           {DISCLAIMER_IMPORTANT_NOTE.body}
@@ -110,7 +123,9 @@ export function DisclaimerContent({
         className={
           isPage
             ? "text-base font-medium text-bone sm:text-lg"
-            : "text-sm font-medium text-bone"
+            : isPaper
+              ? "text-sm font-medium text-charcoal"
+              : "text-sm font-medium text-bone"
         }
       >
         {DISCLAIMER_CLOSING}

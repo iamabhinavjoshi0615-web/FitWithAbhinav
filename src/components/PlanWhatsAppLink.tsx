@@ -2,10 +2,12 @@
 
 import type { MouseEvent, ReactNode } from "react";
 import { useDisclaimer } from "@/components/DisclaimerProvider";
+import type { PlanCategory } from "@/data/intake";
 
 interface PlanWhatsAppLinkProps {
   href: string;
   planName?: string;
+  planCategory?: PlanCategory;
   className?: string;
   children: ReactNode;
 }
@@ -13,6 +15,7 @@ interface PlanWhatsAppLinkProps {
 export function PlanWhatsAppLink({
   href,
   planName,
+  planCategory,
   className,
   children,
 }: PlanWhatsAppLinkProps) {
@@ -20,7 +23,7 @@ export function PlanWhatsAppLink({
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
-    openDisclaimer({ href, planName });
+    openDisclaimer({ href, planName, planCategory });
   };
 
   return (

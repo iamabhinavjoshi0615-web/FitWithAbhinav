@@ -87,6 +87,16 @@ export default function ServicesPage() {
                     <PlanWhatsAppLink
                       href={getWhatsAppUrl(item.whatsappMessage)}
                       planName={`${item.name} · ${item.price}`}
+                      planCategory={
+                        item.id === "diet-plan"
+                          ? "diet"
+                          : item.id === "workout-plan"
+                            ? "workout"
+                            : item.id === "posing-coaching" ||
+                                item.id === "single-posing-session"
+                              ? "posing"
+                              : "full"
+                      }
                       className={`inline-block w-full px-5 py-3.5 text-center text-xs font-semibold uppercase tracking-[0.15em] transition-colors sm:w-auto ${
                         item.highlight
                           ? "bg-rust text-bone hover:bg-rust-dark"

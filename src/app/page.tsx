@@ -217,6 +217,7 @@ export default function HomePage() {
                     "Hi Abhinav, I want to ask about Posing Coaching."
                   )}
                   planName="Posing Coaching"
+                  planCategory="posing"
                   className="inline-block bg-rust px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-bone transition-colors hover:bg-rust-dark"
                 >
                   Book posing on WhatsApp
